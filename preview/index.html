@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Staffix | HR consulting for growing businesses</title>
+<meta name="description" content="Staffix helps growing companies hire, develop managers, set up HR operations and bring senior HR leadership into the business.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,400;9..144,500&display=swap">
+<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="extras.css">
+</head>
+<body>
+<header><a class="brand" href="#home"><svg viewBox="-26 -26 52 28" aria-hidden="true" id="mark"></svg>Staffix</a>
+<nav id="nav"><a href="#services">Services</a><a href="#approach">Our approach</a><a href="#about">About us</a><a href="#questions">FAQs</a><button id="more" aria-expanded="false" aria-controls="extra">Explore</button></nav>
+<div id="extra" hidden><a href="#why">Why Staffix</a><a href="#industries">Industries</a><a href="#platform">HRMS demo</a><a href="#resources">Insights</a><a href="#employers">Employers</a><a href="#jobs">Jobseekers</a><button data-test>HR assessment</button><button data-profile>Company profile</button></div>
+<button class="contact" data-brief>Let’s talk</button><button id="menu" aria-label="Menu" aria-controls="nav" aria-expanded="false"><i></i><i></i></button></header>
+<main id="home">
+<section class="hero">
+<div class="photo"></div><canvas id="threads" aria-hidden="true"></canvas>
+<div class="intro">
+<h1><span><em>Great</em> <em>teams</em></span><span><em>start</em> <em>here<b>.</b></em></span></h1>
+<p>Staffix helps growing businesses hire the right people, develop managers and lead their teams with confidence.</p>
+<div class="actions"><a class="primary" href="#services">Explore services</a><button class="play" id="watch"><i></i>Play overview</button></div>
+</div>
+<div class="base"><div id="quick"></div></div>
+</section>
+<section id="services" class="pad"><div class="eyebrow">Our services</div>
+<h2>Where do you need support?</h2>
+<div class="layout"><div class="stage"><canvas id="art" aria-hidden="true"></canvas></div><div id="rows"></div></div>
+</section>
+<section id="why" class="pad layout light">
+<div><div class="eyebrow">Why Staffix</div><h2>One partner as your team grows.</h2><p>Start with one vacancy or a question about pay. When priorities change, keep the same senior contact and bring in the right support.</p><button class="primary" data-test>Take the HR assessment</button></div>
+<div class="reasons"><h3>Hiring beyond offer day</h3><p>We check in through the first 90 days, when new hires and managers are still working out what success looks like.</p><h3>Policies people can use</h3><p>We turn recurring questions about leave, benefits and performance into clear answers in your handbook.</p><h3>Senior advice on your schedule</h3><p>Bring a part-time HR leader to your management meetings or ask for a second opinion on one decision.</p></div></section>
+<section class="pad layout" id="industries"><img src="industry.jpg" alt="Two engineers reviewing a plan on a factory floor" loading="lazy"><div><div class="eyebrow">Industries · Illustrative scenarios</div><h2>What would you tackle first?</h2>
+<div id="sectors" class="choices"></div><div id="scenario" aria-live="polite"></div></div></section>
+<section id="approach" class="pad"><div class="eyebrow">Our approach</div><div class="layout"><div><h2>What happens after the offer?</h2><p>Our recruitment work continues through a new hire’s first 90 days. Here’s how we get there together.</p><div id="timeline"></div><div id="step" aria-live="polite"></div></div><img src="meeting.jpg" alt="Colleagues discussing a hiring decision" loading="lazy"></div></section>
+<section class="pad layout" id="platform"><div><div class="eyebrow">HRMS · Interactive demo</div><h2>A day in your HR team.</h2><p>Try approving leave, following up on a new hire or scheduling a review. The example records reset when you reload.</p><button class="primary" data-brief data-service="3">Discuss HR software</button></div><div class="screen"><div class="bar"><strong>Staffix / People</strong><button id="reset">Reset demo</button></div><div class="choices" id="modules"></div><div id="workspace" aria-live="polite"></div></div></section>
+<section id="about" class="pad layout"><div><div class="eyebrow">About Staffix</div><h2>A business owner’s view of HR.</h2><img src="founder.jpg" alt="Vineet Singh, founder of Staffix" loading="lazy" id="portrait"></div><div><h3>Vineet Singh</h3><div class="role">Founder, Staffix</div><p>Vineet has spent more than 17 years working across technology, finance, strategy and product management. Today he leads AdithyaPower Refractories &amp; Insulation as CEO.</p><p>His work at Imerys took him across Asia-Pacific, from evaluating acquisitions to bringing teams together after a merger. At Staffix, a senior contact leads each engagement from the first conversation to the final review.</p><a href="https://in.linkedin.com/in/vineet-singh-33aab78" target="_blank" rel="noopener" class="textlink">Vineet on LinkedIn</a>
+<div id="journey"><h3>Vineet’s journey</h3><div class="choices" id="years"></div><p id="career" aria-live="polite"></p></div>
+<button data-profile class="textlink">Download company profile</button></div></section>
+<section id="resources" class="pad layout light"><div><div class="eyebrow">Insights &amp; resources</div><h2>For your next people decision.</h2><p>Practical questions to take into a hiring meeting, pay review or a manager’s first week.</p></div><div>
+<details><summary>Recruitment trends worth tracking</summary><p>Look at your last three searches. Did candidates leave before the first interview, after meeting the manager or when the offer arrived?</p><p>Compare time spent at each step and record why people withdrew. Long gaps before interviews call for a scheduling change. Repeated offer declines call for a closer look at role expectations and pay.</p></details>
+<details><summary>How to read a salary trend</summary><p>Match the role by responsibilities, location and seniority. Separate fixed pay from incentives, and compare the same period in each year.</p><p>For example, a move from ₹10 lakh to ₹11 lakh is a 10% rise. If the second figure includes a bonus and the first does not, the comparison can mislead. These figures illustrate the calculation only.</p></details>
+<details><summary>A first-week guide for managers</summary><p>Ask each direct report what they own, where decisions stall and which tasks they would change. Write down one obstacle you can remove and agree when to check back.</p><p>End the week by sharing what will change, what stays in place and which questions still need an answer.</p></details>
+<details><summary>Example project · Opening a second site</summary><p>Imagine a manufacturer adding a second shift. Two supervisors now need to cover hiring and onboarding alongside production.</p><p>First, map the roles and appoint a shift lead. Then give each supervisor the same onboarding checklist. Review open shifts and new hire retention after 90 days.</p><p class="small">Illustrative plan only. No client results are claimed.</p></details>
+</div></section>
+<section class="pad layout" id="portals"><div id="employers"><div class="eyebrow">Employer portal</div><h2>Hiring for a team?</h2><p>Prepare a role brief with your must-have skills, headcount and hiring timeline.</p><button class="primary" id="hireNow">Create a hiring brief</button></div>
+<div id="jobs"><div class="eyebrow">Jobseeker portal</div><h3>Explore roles</h3><p class="small">Sample vacancies for this preview. No applications are sent.</p><label>Search by role or location<input type="search" placeholder="Job title or city" id="filter"></label><div id="listings"></div></div></section>
+<section class="pad layout" id="questions"><div><div class="eyebrow">FAQs</div><h2>Working with us.</h2>
+<p>Have a specific challenge in mind? Use our 30-minute introductory call to talk through your priorities and decide where to start.</p>
+<button class="primary" data-brief>Plan your first call</button></div><div>
+<details><summary>Can we start with one assignment?</summary><p>Yes. Start with one hire, a review of your HR records or a workshop for new managers. We agree on what you’ll receive and when to review it before work begins.</p></details>
+<details><summary>How does pricing work?</summary><p>For recruitment, you pay per successful placement. Projects such as a handbook or a pay review have an agreed scope and fixed fee. Ongoing advisory work uses a monthly retainer. HR software is priced per employee per month.</p></details>
+<details><summary>What if we already have an HR team?</summary><p>We can take on a specialist search, coach a newly promoted leader or advise your team on a sensitive decision. If you need regular support at leadership meetings, a fractional HR leader can join part-time.</p></details>
+<details><summary>What should we bring to the first call?</summary><p>Bring one priority, a target date and a sense of what success looks like. In 30 minutes we’ll discuss what’s getting in the way. We then send a short proposal with the work, timing and fee.</p></details>
+</div></section></main>
+<main id="detail" hidden></main>
+<footer class="pad" id="contact"><h2>What’s next for your team?</h2><button class="primary" data-brief>Plan your first call</button>
+<div class="footcols"><div><strong>Staffix</strong><a href="#about">Leadership</a><a href="#industries">Industries</a><button data-profile>Company profile</button></div>
+<div><strong>Services</strong><a href="#hire">Hire</a><a href="#build">Build</a><a href="#grow">Grow</a><a href="#lead">Lead</a></div>
+<div><strong>Resources</strong><button data-test>HR assessment</button><a href="#platform">HRMS demo</a><a href="#employers">Employers</a><a href="#jobs">Jobseekers</a></div>
+<div><strong>Contact</strong><button data-brief>Email enquiry</button><button id="wa">WhatsApp</button><button id="book">Calendar</button><a href="https://in.linkedin.com/in/vineet-singh-33aab78" target="_blank" rel="noopener">Founder’s LinkedIn</a></div></div>
+<div class="bottom"><span>© Staffix</span><button id="privacy">Privacy</button><a href="#home">Back to home</a></div></footer>
+<dialog id="panel" aria-labelledby="paneltitle"><button class="close" aria-label="Close">×</button><div id="panelbody"></div></dialog>
+<dialog id="brief" aria-labelledby="briefTitle"><button class="close" aria-label="Close">×</button><div class="eyebrow">30-minute consultation</div><h3 id="briefTitle">Plan your first call</h3>
+<form><label>What’s your priority?<select id="need"></select></label><label>What would a good outcome look like?<textarea placeholder="For example, hire a plant manager before our new line opens." required maxlength="1500"></textarea></label><label>Target timeline<input placeholder="For example, within three months" maxlength="160"></label><div id="suggest"></div><p class="small">Preview only. Your draft stays on this device. No message or booking is sent.</p><div class="flex"><button class="primary">Download brief</button><button type="button" id="enquire">Email enquiry</button><button type="button" id="whatsapp">WhatsApp</button><button type="button" id="calendar">Choose a time</button></div><div role="status"></div></form></dialog>
+<dialog id="overview" aria-label="Staffix overview"><button class="close" aria-label="Close overview">×</button><canvas id="film" aria-hidden="true"></canvas><div id="caption"></div><div class="transport"><button id="pause">Pause</button><input aria-label="Overview position" type="range" min="0" max="24" step="0.01" value="0"><span>0:24</span></div></dialog>
+<script src="motion.js"></script><script src="app.js"></script><script src="features.js"></script></body></html>
