@@ -1,0 +1,6 @@
+---
+layout: null
+---
+{% comment %}Keep the homepage in sync with the standalone preview. Preserve fragment links at /HR/.{% endcomment %}
+{% capture homepage %}{% include_relative preview/index.html %}{% endcapture %}
+{{ homepage | replace: 'src="', 'src="preview/' | replace: 'href="style.css"', 'href="preview/style.css"' | replace: 'href="extras.css"', 'href="preview/extras.css"' }}
