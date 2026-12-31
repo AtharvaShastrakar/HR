@@ -1,6 +1,6 @@
 // Email enquiries use Web3Forms. Other preview actions stay local. Never put secret keys here.
 // Paste your Web3Forms access key between the quotes. It is a public form ID, so it is safe in this file.
-const web3formsKey='YOUR_ACCESS_KEY_HERE'
+const web3formsKey='65652586-fc86-4c1f-bb84-6542446b4d10'
 const settings={preview:true,whatsapp:'',bookingUrl:'',companyLinkedIn:'',endpoint:'/api/enquiry',openings:[]}
 const panel=$('#panel'),bodyPanel=$('#panelbody'),more=$('#more'),extra=$('#extra')
 const esc=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))
