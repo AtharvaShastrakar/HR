@@ -1,4 +1,4 @@
-// All contact actions stay local in preview mode. Never put secret keys here.
+// Email enquiries use FormSubmit. Other preview actions stay local. Never put secret keys here.
 const settings={preview:true,whatsapp:'',bookingUrl:'',companyLinkedIn:'',endpoint:'/api/enquiry',openings:[]}
 const panel=$('#panel'),bodyPanel=$('#panelbody'),more=$('#more'),extra=$('#extra')
 const esc=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))
@@ -137,7 +137,43 @@ if(!settings.preview){
 function draft(){
  return ['Staffix consultation · '+data[need.value][1],$('#brief textarea').value.trim(),$('#brief input').value.trim()].filter(Boolean).join('\n')
 }
+// Email is live independently of the sample jobs, calendar and WhatsApp.
+const enquiryInbox='aparaixrecruitment@gmail.com'
+$('#brief .small').textContent='Choose Email enquiry to send your details to Staffix. Downloading a brief does not send it or book a call.'
+const emailButton=$('#enquire')
+emailButton.classList.add('primary')
+$('#brief .flex button:first-child').classList.remove('primary')
+$('#brief .flex').prepend(emailButton)
+const footerEmail=$('footer [data-brief]:not(.primary)')
+footerEmail.removeAttribute('data-brief')
+footerEmail.onclick=()=>emailEnquiry(false)
+function emailEnquiry(fromBrief=true){
+ const service=fromBrief?data[need.value][1]:'General enquiry'
+ const note=fromBrief?[$('#brief textarea').value.trim(),$('#brief input').value.trim()?'Target timeline: '+$('#brief input').value.trim():''].filter(Boolean).join('\n\n'):''
+ openBox('Email enquiry','<form method="post" action="https://formsubmit.co/'+enquiryInbox+'">'+
+  '<input type="hidden" name="_subject" value="Staffix website · '+esc(service)+'">'+
+  '<input type="hidden" name="Service" value="'+esc(service)+'">'+
+  '<input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true">'+
+  '<p class="small">'+esc(service)+'</p>'+
+  '<label>Your name<input name="name" autocomplete="name" required maxlength="90"></label>'+
+  '<label>Reply email<input type="email" name="email" autocomplete="email" required maxlength="200"></label>'+
+  '<label>Message<textarea name="message" required maxlength="2200">'+esc(note)+'</textarea></label>'+
+  '<p class="small">FormSubmit will forward your name, email and message to Staffix. Complete any verification on the next page.</p>'+
+  '<button class="primary" type="submit">Send enquiry</button><p class="small">Alternatively, email <a class="textlink" href="mailto:'+enquiryInbox+'">'+enquiryInbox+'</a>.</p></form>','Staffix')
+ const form=$('#panel form')
+ for(const key of ['name','message']){
+  const field=form.elements.namedItem(key)
+  field.oninput=()=>field.setCustomValidity('')
+ }
+ form.onsubmit=e=>{
+  for(const key of ['name','message']){
+   const field=form.elements.namedItem(key)
+   if(!field.value.trim()){e.preventDefault();field.setCustomValidity('Please enter your '+key+'.');field.reportValidity();return}
+  }
+ }
+}
 function contact(channel){
+ if(channel==='Email'){emailEnquiry();return}
  if(channel==='WhatsApp'&&!settings.preview&&/^\d{8,15}$/.test(settings.whatsapp)){window.open('https://wa.me/'+settings.whatsapp+'?text='+encodeURIComponent(draft()),'_blank','noopener');return}
  openBox(channel+' enquiry','<form><label>Your name<input name="name" maxlength="90" required></label><label>Reply email<input type="email" name="email" required maxlength="200"></label><label>Message<textarea name="message" required maxlength="2200">'+esc(draft())+'</textarea></label><p class="small">'+(settings.preview?'Preview only. Save your draft locally. Nothing will be sent.':'Your enquiry will be sent to the Staffix team.')+'</p><button class="primary">'+(settings.preview?'Save draft':'Send enquiry')+'</button><p role="status"></p></form>',channel)
  $('#panel form').onsubmit=async e=>{
@@ -158,4 +194,4 @@ $('#book').onclick=$('#calendar').onclick=()=>{
  save('Staffix-reminder.ics',['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Staffix//Preview//EN','BEGIN:VEVENT','UID:'+Date.now()+'@staffix.local','DTSTAMP:'+utc(new Date()),'DTSTART:'+utc(start),'DTEND:'+utc(new Date(+start+1800000)),'SUMMARY:Staffix consultation reminder (unconfirmed)','STATUS:TENTATIVE','END:VEVENT','END:VCALENDAR',''].join('\r\n'),'text/calendar');status.textContent='Reminder ready. No appointment was booked.'
  }
 }
-$('#privacy').onclick=()=>settings.preview?openBox('Privacy in this preview','<p>Forms and assessment answers remain in this tab. Closing or reloading the page clears the session. Downloaded files stay on your device. The résumé check reads the file name, size and PDF header locally.</p><p>The page requests fonts from Google Fonts. Opening LinkedIn takes you to an external site. No analytics or tracking cookies have been added.</p>'):openBox('Privacy','<p>Enquiries and applications are sent to Staffix by email. Only attach a résumé if you want it shared with the hiring team. Calendar, WhatsApp and LinkedIn links open external services. This site loads Google Fonts.</p>')
+$('#privacy').onclick=()=>settings.preview?openBox('Privacy in this preview','<p>When you send an email enquiry, FormSubmit processes your name, reply address, service and message for delivery to Staffix. Any assessment answers included in the message are sent too. Other preview forms stay in this tab. Closing or reloading the page clears the session. Downloaded files stay on your device. The résumé check reads the file name, size and PDF header locally.</p><p>The page requests fonts from Google Fonts. Opening LinkedIn takes you to an external site. No analytics or tracking cookies have been added.</p>'):openBox('Privacy','<p>Enquiries and applications are sent to Staffix by email. Only attach a résumé if you want it shared with the hiring team. Calendar, WhatsApp and LinkedIn links open external services. This site loads Google Fonts.</p>')
