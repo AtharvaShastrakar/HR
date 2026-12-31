@@ -1,4 +1,6 @@
-// Email enquiries use FormSubmit. Other preview actions stay local. Never put secret keys here.
+// Email enquiries use Web3Forms. Other preview actions stay local. Never put secret keys here.
+// Paste your Web3Forms access key between the quotes. It is a public form ID, so it is safe in this file.
+const web3formsKey='YOUR_ACCESS_KEY_HERE'
 const settings={preview:true,whatsapp:'',bookingUrl:'',companyLinkedIn:'',endpoint:'/api/enquiry',openings:[]}
 const panel=$('#panel'),bodyPanel=$('#panelbody'),more=$('#more'),extra=$('#extra')
 const esc=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))
@@ -150,26 +152,37 @@ footerEmail.onclick=()=>emailEnquiry(false)
 function emailEnquiry(fromBrief=true){
  const service=fromBrief?data[need.value][1]:'General enquiry'
  const note=fromBrief?[$('#brief textarea').value.trim(),$('#brief input').value.trim()?'Target timeline: '+$('#brief input').value.trim():''].filter(Boolean).join('\n\n'):''
- openBox('Email enquiry','<form method="post" action="https://formsubmit.co/'+enquiryInbox+'">'+
-  '<input type="hidden" name="_subject" value="Staffix website · '+esc(service)+'">'+
-  '<input type="hidden" name="Service" value="'+esc(service)+'">'+
-  '<input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true">'+
+ openBox('Email enquiry','<form>'+
+  '<input type="checkbox" name="botcheck" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true">'+
   '<p class="small">'+esc(service)+'</p>'+
   '<label>Your name<input name="name" autocomplete="name" required maxlength="90"></label>'+
   '<label>Reply email<input type="email" name="email" autocomplete="email" required maxlength="200"></label>'+
   '<label>Message<textarea name="message" required maxlength="2200">'+esc(note)+'</textarea></label>'+
-  '<p class="small">FormSubmit will forward your name, email and message to Staffix. Complete any verification on the next page.</p>'+
-  '<button class="primary" type="submit">Send enquiry</button><p class="small">Alternatively, email <a class="textlink" href="mailto:'+enquiryInbox+'">'+enquiryInbox+'</a>.</p></form>','Staffix')
+  '<p class="small">Web3Forms will forward your name, email and message to Staffix.</p>'+
+  '<button class="primary" type="submit">Send enquiry</button><p role="status"></p><p class="small">Alternatively, email <a class="textlink" href="mailto:'+enquiryInbox+'">'+enquiryInbox+'</a>.</p></form>','Staffix')
  const form=$('#panel form')
  for(const key of ['name','message']){
   const field=form.elements.namedItem(key)
   field.oninput=()=>field.setCustomValidity('')
  }
- form.onsubmit=e=>{
+ form.onsubmit=async e=>{
+  e.preventDefault()
   for(const key of ['name','message']){
    const field=form.elements.namedItem(key)
-   if(!field.value.trim()){e.preventDefault();field.setCustomValidity('Please enter your '+key+'.');field.reportValidity();return}
+   if(!field.value.trim()){field.setCustomValidity('Please enter your '+key+'.');field.reportValidity();return}
   }
+  const status=form.querySelector('[role=status]'),button=form.querySelector('[type=submit]')
+  if(!/^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i.test(web3formsKey)){status.textContent='This form is not connected yet. Please use the email address below.';return}
+  const value=key=>form.elements.namedItem(key).value.trim()
+  const payload={access_key:web3formsKey,subject:'Staffix website · '+service,from_name:'Staffix website',name:value('name'),email:value('email'),service,message:value('message')}
+  if(form.elements.namedItem('botcheck').checked)payload.botcheck=true
+  button.disabled=true;button.textContent='Sending…';status.textContent=''
+  try{
+   const res=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(payload)})
+   if(!res.ok||!(await res.json()).success)throw Error()
+   form.reset();status.textContent='Thank you. Your enquiry has been sent.'
+  }catch{status.textContent='Could not confirm your enquiry was sent. Please try again or use the email address below.'}
+  button.disabled=false;button.textContent='Send enquiry'
  }
 }
 function contact(channel){
@@ -194,4 +207,4 @@ $('#book').onclick=$('#calendar').onclick=()=>{
  save('Staffix-reminder.ics',['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Staffix//Preview//EN','BEGIN:VEVENT','UID:'+Date.now()+'@staffix.local','DTSTAMP:'+utc(new Date()),'DTSTART:'+utc(start),'DTEND:'+utc(new Date(+start+1800000)),'SUMMARY:Staffix consultation reminder (unconfirmed)','STATUS:TENTATIVE','END:VEVENT','END:VCALENDAR',''].join('\r\n'),'text/calendar');status.textContent='Reminder ready. No appointment was booked.'
  }
 }
-$('#privacy').onclick=()=>settings.preview?openBox('Privacy in this preview','<p>When you send an email enquiry, FormSubmit processes your name, reply address, service and message for delivery to Staffix. Any assessment answers included in the message are sent too. Other preview forms stay in this tab. Closing or reloading the page clears the session. Downloaded files stay on your device. The résumé check reads the file name, size and PDF header locally.</p><p>The page requests fonts from Google Fonts. Opening LinkedIn takes you to an external site. No analytics or tracking cookies have been added.</p>'):openBox('Privacy','<p>Enquiries and applications are sent to Staffix by email. Only attach a résumé if you want it shared with the hiring team. Calendar, WhatsApp and LinkedIn links open external services. This site loads Google Fonts.</p>')
+$('#privacy').onclick=()=>settings.preview?openBox('Privacy in this preview','<p>When you send an email enquiry, Web3Forms processes your name, reply address, service and message for delivery to Staffix. Any assessment answers included in the message are sent too. Other preview forms stay in this tab. Closing or reloading the page clears the session. Downloaded files stay on your device. The résumé check reads the file name, size and PDF header locally.</p><p>The page requests fonts from Google Fonts. Opening LinkedIn takes you to an external site. No analytics or tracking cookies have been added.</p>'):openBox('Privacy','<p>Enquiries and applications are sent to Staffix by email. Only attach a résumé if you want it shared with the hiring team. Calendar, WhatsApp and LinkedIn links open external services. This site loads Google Fonts.</p>')
